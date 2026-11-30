@@ -553,11 +553,67 @@
   "status": "",
   "lead": "인생을 완벽하게 리셋할 수 있을까? 도망친 여자에게 주어진 두 번째 기회",
   "desc": "새벽 첫차에서 쫓기듯 도망치던 재영은 부자 시댁을 찾아가는 젊은 아기 엄마를 만난다. 열차가 잠깐 정차한 사이 아기 엄마는 쪽지와 아기만 남기고 사라지고, 대신 찾아간 저택에서 재영은 며느리로 오해받는다. 영상화와 해외 수출이 확정된 K 고딕 미스터리 스릴러.",
-  "title_en": "Runaway",
-  "sub_en": "Published abroad as A Twist of Fate",
+  "title_en": "A Twist of Fate",
+  "sub_en": "",
   "author_en": "Se-Ah Jang",
   "lead_en": "Can a life be completely reset? A second chance for a woman on the run",
-  "desc_en": "On a dawn train, Jae-yeong meets a young mother on her way to her wealthy in-laws. At a brief stop the mother vanishes, leaving a note and the baby. At the mansion, Jae-yeong is mistaken for the daughter-in-law. A K-gothic mystery thriller with screen and foreign rights sold."
+  "desc_en": "On a dawn train, Jae-yeong meets a young mother on her way to her wealthy in-laws. At a brief stop the mother vanishes, leaving a note and the baby. At the mansion, Jae-yeong is mistaken for the daughter-in-law. A K-gothic mystery thriller with screen and foreign rights sold.",
+  "editions": [
+   {
+    "lang": "영어",
+    "lang_en": "English",
+    "title": "A Twist of Fate",
+    "publisher": "Bantam (Penguin Random House)",
+    "year": "2025",
+    "url": "https://www.penguinrandomhouse.com/books/763602/a-twist-of-fate-by-se-ah-jang/",
+    "cover": "https://images2.penguinrandomhouse.com/cover/9780593875148"
+   },
+   {
+    "lang": "독일어",
+    "lang_en": "German",
+    "title": "Die Fremde neben dir",
+    "publisher": "FISCHER",
+    "year": "2026",
+    "url": "https://www.fischerverlage.de/buch/se-ah-jang-die-fremde-neben-dir-9783758700484",
+    "cover": "https://cdn.holtzbrinck-buchverlage.de/fischer/public/sbN26e6XHL1RVczqiLjcB0VNxOAYUozwAkVEYPCItx6/U1_978-3-7587-0048-4.png?width=400&fit=crop&quality=85&format=jpg"
+   },
+   {
+    "lang": "프랑스어",
+    "lang_en": "French",
+    "title": "La Belle-fille",
+    "publisher": "Presses de la Cité",
+    "year": "2026",
+    "url": "https://www.lisez.com/livres/la-belle-fille/9782258214804",
+    "cover": "img/editions/runaway-fr.jpg"
+   },
+   {
+    "lang": "이탈리아어",
+    "lang_en": "Italian",
+    "title": "La sconosciuta del treno",
+    "publisher": "Giunti Editore",
+    "year": "2026",
+    "url": "https://giunti.it/products/la-sconosciuta-del-treno-custom-sprayed-edges",
+    "cover": "img/editions/runaway-it.jpg"
+   },
+   {
+    "lang": "러시아어",
+    "lang_en": "Russian",
+    "title": "Нунчи. Игра на выживание",
+    "publisher": "Иностранка (Азбука)",
+    "year": "",
+    "url": "https://azbooka.ru/books/nynchi-igra-na-vyzhivanie",
+    "cover": "https://cdn.azbooka.ru/cv/w1100/565d1e87-aaee-4cd7-8009-f4def8f88667.jpg"
+   },
+   {
+    "lang": "아랍어",
+    "lang_en": "Arabic",
+    "title": "مفارقات القدر",
+    "publisher": "Arab Scientific Publishers",
+    "year": "2026",
+    "url": "https://www.aspbooks.com/books/bookpage.aspx?id=446630-453722",
+    "cover": "https://www.neelwafurat.com/images/lb/abookstore/covers/normal/446/446630.jpg"
+   }
+  ]
  },
  {
   "title": "다감 선생님은 아이들이 싫다",
