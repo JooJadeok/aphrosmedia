@@ -116,6 +116,7 @@ dialog::backdrop{background:rgba(20,20,26,.55)}
 footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:13px;text-align:center}
 footer img{height:64px;width:auto;display:block;margin:0 auto 10px}
 footer .en{font-size:13px}
+footer .credit{display:block;margin-top:10px;font-size:12px;color:#9a9aa3}
 @media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}.hero-art{order:-1;max-width:420px}}
 @media (max-width:560px){
   .grid{grid-template-columns:repeat(2,1fr);gap:28px 16px}
@@ -184,7 +185,7 @@ footer .en{font-size:13px}
   </section>
 </main>
 
-<footer><div class="wrap"><img src="__LOGO_EN__" alt="Aphros Media">© <span id="yr"></span> 아프로스미디어<span class="en">Aphros Media · spitz70@aphrosmedia.com</span></div></footer>
+<footer><div class="wrap"><img src="__LOGO_EN__" alt="Aphros Media">© <span id="yr"></span> 아프로스미디어<span class="en">Aphros Media · spitz70@aphrosmedia.com</span><span class="credit">도서 정보 제공: 예스24 · Book data provided by YES24</span></div></footer>
 
 <dialog id="dlg" aria-labelledby="d-title">
   <button class="close" id="d-close" aria-label="닫기 Close">✕</button>
@@ -192,7 +193,7 @@ footer .en{font-size:13px}
 </dialog>
 
 <script>
-/* 도서 목록은 같은 폴더의 books.json에서 읽습니다(알라딘 자동 갱신 대상).
+/* 도서 목록은 같은 폴더의 books.json에서 읽습니다(예스24 자동 갱신 대상).
    아래 내장 목록은 books.json을 읽지 못할 때 쓰는 예비용입니다.
    표지를 직접 올리려면 covers 폴더에 'ISBN.jpg'로 넣고 USE_LOCAL_COVERS를 true로 바꾸세요. */
 const USE_LOCAL_COVERS=false;
