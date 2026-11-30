@@ -1,0 +1,15 @@
+# build/template.html + books.json + img/ → index.html (이미지와 예비 도서 목록을 한 파일에 담습니다)
+import base64, json, pathlib
+root = pathlib.Path(__file__).resolve().parent.parent
+uri = lambda p, mime: f"data:{mime};base64," + base64.b64encode((root / 'img' / p).read_bytes()).decode()
+books = json.loads((root / 'books.json').read_text(encoding='utf-8'))
+html = (root / 'build' / 'template.html').read_text(encoding='utf-8')
+html = (html.replace('__LOGO_KO__', uri('logo-ko.png', 'image/png'))
+            .replace('__LOGO_EN__', uri('logo-en.png', 'image/png'))
+            .replace('__ST_AL__', uri('store-aladin.png', 'image/png'))
+            .replace('__ST_YE__', uri('store-yes24.png', 'image/png'))
+            .replace('__ST_KY__', uri('store-kyobo.png', 'image/png'))
+            .replace('__HERO__', uri('hero.jpg', 'image/jpeg'))
+            .replace('__BOOKS__', json.dumps(books, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
+(root / 'index.html').write_text(html, encoding='utf-8')
+print('index.html', len(html.encode()) // 1024, 'KB,', len(books), 'books')

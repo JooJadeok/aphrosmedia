@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아프로스미디어 | Aphros Media</title>
+<meta name="description" content="호러, 미스터리, 스릴러, SF. 장르문학 전문 출판사 아프로스미디어의 출간 도서 목록과 원고 투고 안내. Aphros Media, a Korean publisher of horror, mystery, thriller and SF.">
+<meta property="og:title" content="아프로스미디어 | Aphros Media">
+<meta property="og:description" content="숨겨진 장르문학의 명작을 소개하는 출판사">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff; --soft:#f7f7f8; --line:#e7e7ea; --text:#1b1b1f; --muted:#6f6f78; --accent:#e0348f; --accent-dark:#c21f77;
+  --ko:"Noto Sans KR","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Dotum","돋움",sans-serif;
+  --en:"Jost","Century Gothic","Futura","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ko);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* 영문은 한글 바로 아래에, 가볍고 조금 작게 */
+.en{display:block;font-family:var(--en);font-weight:300;color:var(--muted);letter-spacing:.02em;word-break:normal}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand img{height:46px;width:auto;display:block}
+.nav{display:flex;gap:28px}
+.nav a{font-size:15px;font-weight:500;text-decoration:none;text-align:center;line-height:1.3}
+.nav a .en{font-size:12px;letter-spacing:.08em}
+.nav a:hover{color:var(--accent-dark)}
+
+.hero{border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero .eyebrow{font-family:var(--en);font-size:12px;letter-spacing:.42em;color:var(--accent);margin:0 0 22px;font-weight:500}
+.hero h1{font-weight:700;font-size:clamp(30px,4.6vw,52px);line-height:1.25;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero h1 + .en{font-size:clamp(17px,2.2vw,24px);margin:0 0 28px;line-height:1.4}
+.hero p{font-size:17px;margin:0 0 8px;max-width:520px}
+.hero p + .en{font-size:15px;line-height:1.6;max-width:520px;margin:0 0 32px}
+.hero-art img{width:100%;height:auto;display:block}
+.cta{display:inline-block;padding:11px 26px;background:var(--text);color:#fff;text-decoration:none;font-size:15px;font-weight:500;text-align:center;line-height:1.35;transition:background .2s}
+.cta .en{color:#cfcfd6;font-size:12px;letter-spacing:.1em}
+.cta:hover{background:var(--accent-dark)}
+.stats{display:flex;gap:40px;margin-top:44px;flex-wrap:wrap}
+.stats div{font-size:13px;line-height:1.4}
+.stats b{display:block;font-family:var(--en);font-size:34px;font-weight:400;line-height:1.2;font-variant-numeric:tabular-nums}
+.stats .en{font-size:12px}
+
+.catalog{padding:64px 0 40px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:28px;font-weight:700;margin:0;line-height:1.3;letter-spacing:-.01em}
+.sec-head h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:10px}
+.sec-head .en{font-size:15px;letter-spacing:.14em}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:1px solid var(--line);color:var(--muted);padding:6px 15px;font-size:13px;border-radius:999px;line-height:1.3;text-align:center;transition:all .15s}
+.chip .en{font-size:11px;letter-spacing:.06em;color:inherit;opacity:.75}
+.chip:hover{color:var(--text);border-color:#aaa}
+.chip[aria-pressed="true"]{background:var(--text);color:#fff;border-color:var(--text)}
+.year{display:flex;align-items:center;gap:16px;margin:44px 0 20px;font-family:var(--en);font-size:22px;font-weight:400;color:var(--accent);font-variant-numeric:tabular-nums}
+.year::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:34px 22px;align-items:start}
+.card{background:none;border:0;padding:0;text-align:left;display:block;width:100%}
+.cover{position:relative;aspect-ratio:2/3;background:var(--soft);overflow:hidden;box-shadow:0 6px 18px rgba(20,20,30,.16);transition:transform .25s,box-shadow .25s}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:14px;text-align:center;font-weight:500;font-size:15px;line-height:1.4;background:var(--soft);border:1px solid var(--line)}
+.cover.noimg img{display:none}
+.cover.noimg .ph{display:flex}
+.card:hover .cover,.card:focus-visible .cover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(20,20,30,.24)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.card.oop .cover img{filter:grayscale(1);opacity:.55}
+.badge{position:absolute;top:10px;left:0;background:var(--text);color:#fff;font-size:11px;letter-spacing:.06em;padding:4px 10px 4px 9px;border-left:3px solid var(--accent);line-height:1.35}
+.badge .en{color:#d6d6dc;font-size:10px;letter-spacing:.08em}
+.card h3{font-size:15px;font-weight:700;margin:14px 0 0;line-height:1.4}
+.card .ed{font-weight:400;color:var(--muted);font-size:12px}
+.card .t-en{font-size:13px;line-height:1.35;margin:1px 0 5px}
+.card p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.empty{color:var(--muted);padding:40px 0}
+
+dialog{border:1px solid var(--line);background:#fff;color:var(--text);padding:0;width:min(640px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,20,26,.55)}
+.dlg{padding:38px 38px 34px;position:relative}
+.close{position:sticky;top:10px;float:right;margin:10px 10px 0 0;z-index:2;width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:17px;line-height:1}
+.close:hover{border-color:#999}
+.dlg .cover{width:min(250px,64%);margin:0 auto 26px}
+.dlg h3{font-size:25px;font-weight:700;line-height:1.35;margin:0;text-align:center;letter-spacing:-.01em;text-wrap:balance}
+.dlg .t-en{font-size:18px;text-align:center;margin:2px 0 10px;line-height:1.35}
+.dlg .sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 10px;line-height:1.5}
+.dlg .sub .en{font-size:13px}
+.dlg .meta{text-align:center;font-size:14px;margin:0 0 22px;line-height:1.6}
+.dlg .meta .en{font-size:13px}
+.state{display:inline-block;font-size:12px;padding:1px 10px;margin-top:8px;border:1px solid var(--line);color:var(--muted)}
+.state.oop{border-color:var(--accent);color:var(--accent-dark)}
+.dlg .lead{font-size:17px;font-weight:700;line-height:1.6;margin:0;padding-top:24px;border-top:1px solid var(--line)}
+.dlg .lead + .en{font-size:15.5px;font-weight:400;color:var(--text);line-height:1.5;margin:3px 0 18px}
+.dlg .desc{font-size:15px;margin:0}
+.dlg .desc + .en{font-size:14.5px;line-height:1.65;margin:8px 0 0}
+.stores{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.store{display:inline-flex;align-items:center;justify-content:center;height:54px;min-width:150px;padding:0 20px;border:1px solid var(--line);background:#fff;transition:border-color .15s,box-shadow .15s}
+.store img{display:block;width:auto}
+.store:hover{border-color:#999;box-shadow:0 4px 12px rgba(20,20,30,.1)}
+.oop-note{text-align:center;font-size:13px;color:var(--muted);margin:16px 0 0;line-height:1.5}
+.oop-note .en{font-size:12.5px}
+
+.submit{margin-top:56px;padding:80px 0;border-top:1px solid var(--line);background:var(--soft);text-align:center}
+.submit h2{font-size:clamp(25px,3.6vw,36px);font-weight:700;margin:0;letter-spacing:-.01em}
+.submit h2 + .en{font-size:clamp(16px,2.2vw,21px);margin:4px 0 22px}
+.submit p{max-width:520px;margin:0 auto}
+.submit p + .en{font-size:15px;max-width:520px;margin:6px auto 30px;line-height:1.6}
+.mail{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.mail a{font-family:var(--en);font-weight:400;font-size:clamp(20px,3vw,27px);color:var(--text);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.mail a:hover{color:var(--accent-dark)}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:13px;text-align:center}
+footer img{height:64px;width:auto;display:block;margin:0 auto 10px}
+footer .en{font-size:13px}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}.hero-art{order:-1;max-width:420px}}
+@media (max-width:560px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:28px 16px}
+  .dlg{padding:30px 22px 26px}.nav{gap:18px}.brand img{height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="__LOGO_KO__" alt="아프로스미디어"></a>
+    <nav class="nav">
+      <a href="#books">출간 도서<span class="en">Books</span></a>
+      <a href="#submit">원고 투고<span class="en">Submissions</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">HORROR · MYSTERY · THRILLER · SF</p>
+        <h1>숨겨진 장르문학의<br>명작을 소개합니다</h1>
+        <span class="en">Bringing hidden gems of genre fiction to readers</span>
+        <p>아프로스미디어는 호러, 미스터리, 스릴러, SF를 펴내는 장르문학 전문 출판사입니다. 국내 작가의 새로운 이야기와 해외의 숨은 걸작을 독자에게 전합니다.</p>
+        <span class="en">Aphros Media is a Korean publisher devoted to horror, mystery, thriller and science fiction. We publish new voices from Korea alongside overlooked masterpieces from abroad.</span>
+        <a class="cta" href="#books">출간 도서 보기<span class="en">View our books</span></a>
+        <div class="stats">
+          <div><b id="st-all">0</b>출간 도서<span class="en">Titles published</span></div>
+          <div><b id="st-on">0</b>판매 중<span class="en">In print</span></div>
+          <div><b id="st-since">2016</b>첫 책을 낸 해<span class="en">First title</span></div>
+        </div>
+      </div>
+      <div class="hero-art"><img src="__HERO__" alt=""></div>
+    </div>
+  </section>
+
+  <section class="catalog" id="books">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>출간 도서<small id="count"></small></h2><span class="en">BOOKS</span></div>
+        <div class="tools">
+          <button class="chip" id="b-new" aria-pressed="true">최신순<span class="en">Newest</span></button>
+          <button class="chip" id="b-old" aria-pressed="false">출간순<span class="en">Oldest</span></button>
+          <button class="chip" id="b-on" aria-pressed="false">판매 중인 책만<span class="en">In print only</span></button>
+        </div>
+      </div>
+      <div id="list"></div>
+    </div>
+  </section>
+
+  <section class="submit" id="submit">
+    <div class="wrap">
+      <h2>원고 투고를 환영합니다</h2>
+      <span class="en">We welcome manuscript submissions</span>
+      <p>호러, 미스터리, 스릴러, SF 등 장르소설 원고를 기다립니다. 아래 주소로 원고와 간단한 작품 소개를 보내 주세요.</p>
+      <span class="en">We are looking for genre fiction: horror, mystery, thriller, SF and more. Please send your manuscript with a short introduction to the address below.</span>
+      <div class="mail">
+        <a href="mailto:spitz70@aphrosmedia.com">spitz70@aphrosmedia.com</a>
+        <button class="chip" id="copy">주소 복사<span class="en">Copy</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><img src="__LOGO_EN__" alt="Aphros Media">© <span id="yr"></span> 아프로스미디어<span class="en">Aphros Media · spitz70@aphrosmedia.com</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <button class="close" id="d-close" aria-label="닫기 Close">✕</button>
+  <div class="dlg" id="d-body"></div>
+</dialog>
+
+<script>
+/* 도서 목록은 같은 폴더의 books.json에서 읽습니다(알라딘 자동 갱신 대상).
+   아래 내장 목록은 books.json을 읽지 못할 때 쓰는 예비용입니다.
+   표지를 직접 올리려면 covers 폴더에 'ISBN.jpg'로 넣고 USE_LOCAL_COVERS를 true로 바꾸세요. */
+const USE_LOCAL_COVERS=false;
+let books=__BOOKS__;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const en=(s,cls)=>s?`<span class="en${cls?' '+cls:''}" lang="en">${esc(s)}</span>`:'';
+const STATUS_EN={'절판':'Out of print','품절':'Sold out'};
+const ED_EN={'리커버 개정판':'Revised edition, new cover','개정판':'Revised edition'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const coverUrl=b=>USE_LOCAL_COVERS?`covers/${b.isbn}.jpg`:(b.yes?`https://image.yes24.com/goods/${b.yes}/XL`:(b.cover||''));
+const link={
+  al:b=>b.aladin?`https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=${b.aladin}`:`https://www.aladin.co.kr/shop/wproduct.aspx?ISBN=${b.isbn}`,
+  ye:b=>b.yes?`https://www.yes24.com/Product/Goods/${b.yes}`:`https://www.yes24.com/Product/Search?domain=BOOK&query=${b.isbn}`,
+  ky:b=>b.kyobo?`https://product.kyobobook.co.kr/detail/${b.kyobo}`:`https://search.kyobobook.co.kr/search?keyword=${b.isbn}`
+};
+const coverHtml=b=>`<div class="cover"><img src="${coverUrl(b)}" alt="${esc(b.title)} 표지" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')"><span class="ph">${esc(b.title)}</span>${b.status?`<span class="badge">${esc(b.status)}${en(STATUS_EN[b.status])}</span>`:''}</div>`;
+const fmt=d=>{const[y,m,dd]=d.split('-');return `${y}년 ${+m}월 ${+dd}일 출간`};
+const fmtEn=d=>{const[y,m,dd]=d.split('-');return `Published ${+dd} ${MON[+m-1]} ${y}`};
+
+let newest=true, onlyOn=false;
+function render(){
+  let arr=books.filter(b=>!onlyOn||!b.status).sort((a,b)=>a.date<b.date?-1:1);
+  if(newest) arr.reverse();
+  $('#count').textContent=`${arr.length}종`;
+  if(!arr.length){$('#list').innerHTML='<p class="empty">표시할 도서가 없습니다.</p>';return}
+  let html='',year='';
+  for(const b of arr){
+    const y=b.date.slice(0,4);
+    if(y!==year){ if(year) html+='</div>'; html+=`<div class="year">${y}</div><div class="grid">`; year=y; }
+    html+=`<button class="card${b.status?' oop':''}" data-i="${b.i}" aria-label="${esc(b.title)} 책소개 열기">${coverHtml(b)}<h3>${esc(b.title)}${b.ed?` <span class="ed">${esc(b.ed)}</span>`:''}</h3>${en(b.title_en,'t-en')}<p>${esc(b.author)}</p></button>`;
+  }
+  $('#list').innerHTML=html+'</div>';
+}
+function openBook(i){
+  const b=books[i];
+  const subKo=[b.ed,b.sub].filter(Boolean).join(' · ');
+  const subEn=[b.sub_en||ED_EN[b.ed]].filter(Boolean).join(' · ');
+  const st=b.status;
+  $('#d-body').innerHTML=`${coverHtml(b)}
+    <h3 id="d-title">${esc(b.title)}</h3>${en(b.title_en,'t-en')}
+    ${subKo?`<p class="sub">${esc(subKo)}${en(subEn)}</p>`:''}
+    <p class="meta">${esc(b.author)}${en(b.author_en)}${fmt(b.date)}${en(fmtEn(b.date))}<span class="state${st?' oop':''}">${esc(st||'판매 중')} · ${st?STATUS_EN[st]||'':'In print'}</span></p>
+    ${b.lead?`<p class="lead">${esc(b.lead)}</p>${en(b.lead_en)}`:'<p class="lead" style="margin-bottom:-6px"></p>'}
+    ${b.desc?`<p class="desc">${esc(b.desc)}</p>${en(b.desc_en)}`:''}
+    <div class="stores">
+      <a class="store" href="${link.al(b)}" target="_blank" rel="noopener" aria-label="알라딘에서 보기 View on Aladin"><img src="__ST_AL__" alt="알라딘" style="height:24px"></a>
+      <a class="store" href="${link.ye(b)}" target="_blank" rel="noopener" aria-label="예스24에서 보기 View on YES24"><img src="__ST_YE__" alt="YES24" style="height:22px"></a>
+      <a class="store" href="${link.ky(b)}" target="_blank" rel="noopener" aria-label="교보문고에서 보기 View on Kyobo"><img src="__ST_KY__" alt="교보문고" style="height:30px"></a>
+    </div>
+    ${st?`<p class="oop-note">${st==='절판'?'절판된 도서입니다.':'현재 품절된 도서입니다.'} 서점에 따라 중고 도서나 전자책으로 만나실 수 있습니다.${en((st==='절판'?'This title is out of print.':'This title is currently sold out.')+' Used copies or an e-book may be available from some stores.')}</p>`:''}`;
+  const d=$('#dlg'); d.showModal(); d.scrollTop=0;
+}
+$('#list').addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openBook(+c.dataset.i)});
+$('#d-close').addEventListener('click',()=>$('#dlg').close());
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget) e.currentTarget.close()});
+function press(){ $('#b-new').setAttribute('aria-pressed',newest); $('#b-old').setAttribute('aria-pressed',!newest); $('#b-on').setAttribute('aria-pressed',onlyOn); render(); }
+$('#b-new').addEventListener('click',()=>{newest=true;press()});
+$('#b-old').addEventListener('click',()=>{newest=false;press()});
+$('#b-on').addEventListener('click',()=>{onlyOn=!onlyOn;press()});
+$('#copy').addEventListener('click',async e=>{
+  const btn=e.currentTarget, keep=btn.innerHTML;
+  try{ await navigator.clipboard.writeText('spitz70@aphrosmedia.com'); btn.innerHTML='복사했습니다<span class="en">Copied</span>'; }
+  catch(_){ btn.innerHTML='직접 복사해 주세요<span class="en">Please copy manually</span>'; }
+  setTimeout(()=>btn.innerHTML=keep,1800);
+});
+function boot(){
+  books.forEach((b,i)=>b.i=i);
+  $('#st-all').textContent=books.length;
+  $('#st-on').textContent=books.filter(b=>!b.status).length;
+  $('#st-since').textContent=books.map(b=>b.date.slice(0,4)).sort()[0]||'';
+  render();
+}
+$('#yr').textContent=new Date().getFullYear();
+boot();
+fetch('books.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(Array.isArray(j)&&j.length){ books=j; boot(); } }).catch(()=>{});
+</script>
+</body>
+</html>
