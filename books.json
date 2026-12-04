@@ -613,7 +613,8 @@
     "url": "https://www.aspbooks.com/books/bookpage.aspx?id=446630-453722",
     "cover": "https://www.neelwafurat.com/images/lb/abookstore/covers/normal/446/446630.jpg"
    }
-  ]
+  ],
+  "slug": "runaway"
  },
  {
   "title": "다감 선생님은 아이들이 싫다",
@@ -1073,6 +1074,7 @@
   "sub_en": "",
   "author_en": "Mireu Yoo",
   "lead_en": "Something wearing my face looked at me and smiled",
-  "desc_en": "Lin, a Vietnamese woman, travels with her Korean husband to a villa in the mountains of Gangwon. Dragged away by a man who claims to be his friend, she runs through the forest and falls from a cliff. She wakes without a scratch, and sees someone standing among the trees with her own face."
+  "desc_en": "Lin, a Vietnamese woman, travels with her Korean husband to a villa in the mountains of Gangwon. Dragged away by a man who claims to be his friend, she runs through the forest and falls from a cliff. She wakes without a scratch, and sees someone standing among the trees with her own face.",
+  "slug": "kali"
  }
 ]

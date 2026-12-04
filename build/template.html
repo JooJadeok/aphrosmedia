@@ -51,6 +51,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stats b{display:block;font-family:var(--en);font-size:34px;font-weight:400;line-height:1.2;font-variant-numeric:tabular-nums}
 .stats .en{font-size:12px}
 
+.newbook{padding:60px 0 64px;border-bottom:1px solid var(--line);background:#fff}
+.nb-head{margin-bottom:30px}
+.nb-head h2{font-size:28px;font-weight:700;margin:0;line-height:1.3;letter-spacing:-.01em}
+.nb-head .en{font-size:15px;letter-spacing:.14em}
+.nb{display:grid;grid-template-columns:300px minmax(0,1fr);gap:52px;align-items:start}
+.nb-cover .cover{box-shadow:0 14px 34px rgba(20,20,30,.22)}
+.nb-text h3{font-size:clamp(26px,3vw,34px);font-weight:700;margin:0;line-height:1.25;letter-spacing:-.02em}
+.nb-author{font-size:16px;color:var(--muted);margin:6px 0 0}
+.nb-ten{font-size:20px;font-weight:400;color:var(--text);margin:16px 0 0;line-height:1.3}
+.nb-aen{font-size:15px;margin:2px 0 0}
+.nb-date{font-size:14px;color:var(--muted);margin:18px 0 0;line-height:1.5}
+.nb-date .en{font-size:13px}
+.nb-text .lead{font-size:18px;font-weight:700;line-height:1.55;margin:26px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.nb-text .lead-en{font-size:16px;color:var(--text);font-weight:400;line-height:1.5;margin:4px 0 0}
+.nb-text .desc{font-size:15.5px;margin:18px 0 0;line-height:1.8}
+.nb-text .desc-en{font-size:15px;line-height:1.7;margin:10px 0 0}
+.nb-text .stores{justify-content:flex-start;margin-top:30px}
 .world{padding:60px 0;border-bottom:1px solid var(--line);background:var(--soft)}
 .world .sec-head{margin-bottom:26px}
 .w-item{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start}
@@ -145,7 +162,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
 footer img{height:64px;width:auto;display:block;margin:0 auto 10px}
 footer .en{font-size:13px}
 footer .credit{display:block;margin-top:10px;font-size:12px;color:#9a9aa3}
-@media (max-width:820px){.w-item{grid-template-columns:1fr;gap:24px}.w-book{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}.w-book h3{margin-top:0}.world .eds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.nb{grid-template-columns:220px minmax(0,1fr);gap:32px}.w-item{grid-template-columns:1fr;gap:24px}.w-book{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}.w-book h3{margin-top:0}.world .eds{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}.hero-art{order:-1;max-width:420px}}
 @media (max-width:560px){
   .wrap{padding:0 18px}
@@ -166,6 +183,18 @@ footer .credit{display:block;margin-top:10px;font-size:12px;color:#9a9aa3}
   .stats{gap:26px;margin-top:34px}
   .stats b{font-size:28px}
   .world{padding:44px 0}
+  .newbook{padding:36px 0 44px}
+  .nb-head{margin-bottom:22px;text-align:center}
+  .nb-head h2{font-size:24px}
+  .nb{grid-template-columns:1fr;gap:26px}
+  .nb-cover{width:62%;max-width:240px;margin:0 auto}
+  .nb-text h3,.nb-author,.nb-ten,.nb-aen,.nb-date{text-align:center}
+  .nb-text h3{font-size:26px}
+  .nb-ten{font-size:18px;margin-top:12px}
+  .nb-date{margin-top:14px}
+  .nb-text .lead{font-size:17px;margin-top:22px;padding-top:20px}
+  .nb-text .desc{font-size:15px}
+  .nb-text .stores{justify-content:center;margin-top:26px}
   .catalog{padding:44px 0 30px}
   .sec-head h2{font-size:24px}
   .year{margin:34px 0 16px}
@@ -181,6 +210,22 @@ footer .credit{display:block;margin-top:10px;font-size:12px;color:#9a9aa3}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '989923543971499');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=989923543971499&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -196,6 +241,12 @@ footer .credit{display:block;margin-top:10px;font-size:12px;color:#9a9aa3}
 </header>
 
 <main id="top">
+  <section class="newbook" id="new" hidden>
+    <div class="wrap">
+      <div class="nb-head"><h2>최신간</h2><span class="en">NEW RELEASE</span></div>
+      <div class="nb" id="nb"></div>
+    </div>
+  </section>
   <section class="world" id="world" hidden>
     <div class="wrap">
       <div class="sec-head"><div><h2>해외 출간</h2><span class="en">INTERNATIONAL EDITIONS</span></div></div>
@@ -278,6 +329,32 @@ const link={
   ky:b=>b.kyobo?`https://product.kyobobook.co.kr/detail/${b.kyobo}`:`https://search.kyobobook.co.kr/search?keyword=${b.isbn}`
 };
 const coverHtml=b=>`<div class="cover"><img src="${coverUrl(b)}" alt="${esc(b.title)} 표지" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')"><span class="ph">${esc(b.title)}</span>${b.status?`<span class="badge">${esc(b.status)}${en(STATUS_EN[b.status])}</span>`:''}</div>`;
+// ── 메타 픽셀 이벤트 ──
+// 책 보기: ViewContent, 서점 버튼 클릭: InitiateCheckout(+ 같은 내용의 StoreClick). 모두 책 제목·ISBN·서점이 붙습니다.
+const px=(ev,params,custom)=>{ try{ if(window.fbq) fbq(custom?'trackCustom':'track',ev,params); }catch(_){} };
+const pxBook=b=>({content_name:b.title, content_ids:[b.isbn], content_type:'product'});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.store[data-isbn]'); if(!a) return;
+  const b=books.find(x=>x.isbn===a.dataset.isbn); if(!b) return;
+  const p={...pxBook(b), content_category:a.dataset.store};
+  px('InitiateCheckout',p); px('StoreClick',{...p, store:a.dataset.store},true);
+});
+// ── 책별 주소: aphrosmedia.com/#kali 처럼 들어오면 그 책 소개가 바로 열립니다 ──
+const slugOf=b=>b.slug||String(b.title_en||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||b.isbn;
+function bookByHash(h){
+  h=decodeURIComponent(String(h||'').replace(/^#/,'')).toLowerCase(); if(!h) return null;
+  const m=h.match(/^(?:isbn-?)?(97[89]\d{10})$/); if(m) return books.find(b=>b.isbn===m[1])||null;
+  const hits=books.filter(b=>slugOf(b)===h); if(!hits.length) return null;
+  return hits.reduce((a,b)=>a.date>=b.date?a:b);   // 같은 제목의 개정판이 있으면 최신판
+}
+const hashOf=b=>{ const sl=slugOf(b); return books.filter(x=>slugOf(x)===sl).length>1?b.isbn:sl; };
+let openHash='';
+function openFromHash(){ const b=bookByHash(location.hash); if(b) openBook(b.i,true); }
+const storesHtml=b=>`<div class="stores">
+      <a class="store" data-isbn="${b.isbn}" data-store="Aladin" href="${link.al(b)}" target="_blank" rel="noopener" aria-label="알라딘에서 보기 View on Aladin"><img src="__ST_AL__" alt="알라딘" style="height:24px"></a>
+      <a class="store" data-isbn="${b.isbn}" data-store="YES24" href="${link.ye(b)}" target="_blank" rel="noopener" aria-label="예스24에서 보기 View on YES24"><img src="__ST_YE__" alt="YES24" style="height:22px"></a>
+      <a class="store" data-isbn="${b.isbn}" data-store="Kyobo" href="${link.ky(b)}" target="_blank" rel="noopener" aria-label="교보문고에서 보기 View on Kyobo"><img src="__ST_KY__" alt="교보문고" style="height:30px"></a>
+    </div>`;
 const fmt=d=>{const[y,m,dd]=d.split('-');return `${y}년 ${+m}월 ${+dd}일 출간`};
 const fmtEn=d=>{const[y,m,dd]=d.split('-');return `Published ${+dd} ${MON[+m-1]} ${y}`};
 
@@ -301,7 +378,7 @@ function render(){
   }
   $('#list').innerHTML=html+'</div>';
 }
-function openBook(i){
+function openBook(i,fromHash){
   const b=books[i];
   const subKo=[b.ed,b.sub].filter(Boolean).join(' · ');
   const subEn=[b.sub_en||ED_EN[b.ed]].filter(Boolean).join(' · ');
@@ -312,17 +389,18 @@ function openBook(i){
     <p class="meta">${esc(b.author)}${en(b.author_en)}${fmt(b.date)}${en(fmtEn(b.date))}<span class="state${st?' oop':''}">${esc(st||'판매 중')} · ${st?STATUS_EN[st]||'':'In print'}</span></p>
     ${b.lead?`<p class="lead">${esc(b.lead)}</p>${en(b.lead_en)}`:'<p class="lead" style="margin-bottom:-6px"></p>'}
     ${b.desc?`<p class="desc">${esc(b.desc)}</p>${en(b.desc_en)}`:''}
-    <div class="stores">
-      <a class="store" href="${link.al(b)}" target="_blank" rel="noopener" aria-label="알라딘에서 보기 View on Aladin"><img src="__ST_AL__" alt="알라딘" style="height:24px"></a>
-      <a class="store" href="${link.ye(b)}" target="_blank" rel="noopener" aria-label="예스24에서 보기 View on YES24"><img src="__ST_YE__" alt="YES24" style="height:22px"></a>
-      <a class="store" href="${link.ky(b)}" target="_blank" rel="noopener" aria-label="교보문고에서 보기 View on Kyobo"><img src="__ST_KY__" alt="교보문고" style="height:30px"></a>
-    </div>
+    ${storesHtml(b)}
     ${st?`<p class="oop-note">${st==='절판'?'절판된 도서입니다.':'현재 품절된 도서입니다.'} 서점에 따라 중고 도서나 전자책으로 만나실 수 있습니다.${en((st==='절판'?'This title is out of print.':'This title is currently sold out.')+' Used copies or an e-book may be available from some stores.')}</p>`:''}`;
-  const d=$('#dlg'); d.showModal(); d.scrollTop=0;
+  const d=$('#dlg'); if(!d.open) d.showModal(); d.scrollTop=0;
+  px('ViewContent',pxBook(b));
+  openHash=fromHash?location.hash.replace(/^#/,''):hashOf(b);
+  if(!fromHash){ try{ history.replaceState(null,'','#'+openHash); }catch(_){} }
 }
 $('#list').addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openBook(+c.dataset.i)});
 $('#world-list').addEventListener('click',e=>{const c=e.target.closest('.w-book'); if(c) openBook(+c.dataset.i)});
 $('#d-close').addEventListener('click',()=>$('#dlg').close());
+$('#dlg').addEventListener('close',()=>{ if(openHash&&location.hash.replace(/^#/,'')===openHash){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} } });
+window.addEventListener('hashchange',openFromHash);
 $('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget) e.currentTarget.close()});
 function press(){ $('#b-new').setAttribute('aria-pressed',newest); $('#b-old').setAttribute('aria-pressed',!newest); $('#b-on').setAttribute('aria-pressed',onlyOn); render(); }
 $('#b-new').addEventListener('click',()=>{newest=true;press()});
@@ -334,15 +412,30 @@ $('#copy').addEventListener('click',async e=>{
   catch(_){ btn.innerHTML='직접 복사해 주세요<span class="en">Please copy manually</span>'; }
   setTimeout(()=>btn.innerHTML=keep,1800);
 });
+// 최신간: 출간일이 가장 늦은 책(같은 날이면 목록 뒤쪽). 새 책이 자동 추가되면 저절로 바뀝니다.
+function renderNew(){
+  const b=books.filter(x=>!x.status).reduce((a,x)=>!a||x.date>=a.date?x:a,null);
+  $('#new').hidden=!b; if(!b) return;
+  $('#nb').innerHTML=`<div class="nb-cover">${coverHtml(b)}</div>
+    <div class="nb-text">
+      <h3>${esc(b.title)}</h3><p class="nb-author">${esc(b.author)}</p>
+      ${en(b.title_en,'nb-ten')}${en(b.author_en,'nb-aen')}
+      <p class="nb-date">${fmt(b.date)}${en(fmtEn(b.date))}</p>
+      ${b.lead?`<p class="lead">${esc(b.lead)}</p>${en(b.lead_en,'lead-en')}`:''}
+      ${b.desc?`<p class="desc">${esc(b.desc)}</p>${en(b.desc_en,'desc-en')}`:''}
+      ${storesHtml(b)}
+    </div>`;
+}
 function boot(){
   books.forEach((b,i)=>b.i=i);
   $('#st-all').textContent=books.length;
   $('#st-on').textContent=books.filter(b=>!b.status).length;
   $('#st-since').textContent=books.map(b=>b.date.slice(0,4)).sort()[0]||'';
-  render(); renderWorld();
+  render(); renderWorld(); renderNew();
 }
 $('#yr').textContent=new Date().getFullYear();
 boot();
+openFromHash();
 fetch('books.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(Array.isArray(j)&&j.length){ books=j; boot(); } }).catch(()=>{});
 </script>
 </body>
