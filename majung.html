@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마중 나침반 시제품</title>
+<meta name="claude:search" content="소설 《목적지에 도착했습니다》의 연계 웹 앱 시제품. 서비스가 종료된 가상의 좌표 앱 화면이 뜬 뒤 나침반 바늘과 거리 숫자가 나타나고, 가만히 있어도 거리가 줄어 0이 되면 도착 문구가 나온다. 거리가 줄수록 화면이 차가운 파랑에서 붉은색으로 변하고 노이즈, 도착 직후 거꾸로 선 얼굴이 한순간 나타나며, 패철 모양 다이얼의 한자 고리와 양옆의 부적, 깜박임, 맥박, 화면 아래의 그림자가 짙어지는 한 화면짜리 모바일 호러 체험 페이지.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500&family=Nanum+Myeongjo:wght@400;700&display=swap">
+<style>
+/* 한 화면 앱. 꺼진 서비스의 잔해. --acc 하나가 파랑에서 빨강으로 옮겨 가며 화면 전체를 끌고 간다 */
+:root{--bg:#06090c;--ink:#d5dde2;--dim:#66747d;--line:#1b2630;--acc:hsl(210 70% 62%);--glow:hsl(210 80% 50% / .0);--near:0;--beat:2.4s;
+--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--serif:"Nanum Myeongjo","Batang",serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:300;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 20px;text-align:center;transition:opacity .6s}
+.hide{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:13px;color:var(--dim);position:relative;z-index:6}
+.bar b{font-weight:500;color:var(--ink);letter-spacing:.3em}
+.bar button{padding:4px 12px;font-size:12px;color:var(--dim)}
+.stage{position:relative;flex:1;overflow:hidden}
+</style>
+<div class="bar"><b>마중</b><span>시제품</span><button id="infoBtn" type="button">안내</button></div>
+<div class="stage" id="stage">
+
+<style>
+/* 분위기 층: 아래에서 올라오는 붉은 빛, 등 굽은 그림자, 가장자리 어둠, 노이즈 */
+.fx{position:absolute;inset:0;pointer-events:none}
+#glow{background:radial-gradient(ellipse 90% 55% at 50% 108%,var(--glow),transparent 70%);z-index:1}
+#shade{z-index:2;display:flex;align-items:flex-end;justify-content:center;opacity:calc(var(--near)*.9)}
+#shade svg{width:min(78vw,380px);height:auto;transform:translateY(calc((1 - var(--near))*46%));filter:blur(calc(10px - var(--near)*7px))}
+#vig{z-index:3;background:radial-gradient(ellipse at 50% 45%,transparent 38%,rgba(0,0,0,calc(.45 + var(--near)*.45)) 100%)}
+#grain{z-index:4;width:100%;height:100%;image-rendering:pixelated;opacity:calc(.05 + var(--near)*.13);mix-blend-mode:screen}
+#big{z-index:1;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:min(86vw,400px);line-height:1;color:var(--acc);opacity:calc(var(--near)*.13);filter:blur(1.5px);transform:scale(calc(.9 + var(--near)*.2))}
+.talis{position:absolute;top:9%;bottom:9%;width:34px;z-index:4;pointer-events:none;border:1px solid var(--acc);border-radius:2px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.55em;color:var(--acc);opacity:calc(.12 + var(--near)*.75);text-shadow:0 0 8px var(--acc);background:linear-gradient(to bottom,transparent,rgba(120,0,0,calc(var(--near)*.18)),transparent);animation:sway 5s ease-in-out infinite}
+.talis::before,.talis::after{content:"";position:absolute;left:5px;right:5px;height:22px;border:1px solid var(--acc);border-radius:50%}
+.talis::before{top:8px}.talis::after{bottom:8px}
+.talis.l{left:8px}.talis.r{right:8px;animation-delay:-2.5s}
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.8deg)}}
+.stage.flick{filter:brightness(.35) contrast(1.4)}
+.stage.jolt{transform:translateX(3px)}
+</style>
+<div class="fx" id="glow"></div>
+<div class="fx" id="shade" aria-hidden="true"><svg viewBox="0 0 380 260"><path d="M40 260C44 190 70 120 128 92c26-13 44-40 78-44 30-4 52 14 60 40 6 20-2 36 12 54 34 20 56 62 62 118z" fill="#020304"/><path d="M196 52c18-26 52-30 70-8 14 17 10 42-6 54-20 6-48-8-64-46z" fill="#020304"/></svg></div>
+<div class="fx" id="big" aria-hidden="true">負</div>
+<div class="talis l" aria-hidden="true">敕令負到急急如律令</div>
+<div class="talis r" aria-hidden="true">敕令負到急急如律令</div>
+<div class="fx" id="vig"></div>
+<canvas class="fx" id="grain" width="160" height="160" aria-hidden="true"></canvas>
+
+<style>
+#closed{z-index:5}
+#closed h1{font-family:var(--serif);font-weight:700;font-size:26px;margin:0;text-wrap:balance}
+#closed p{margin:0;color:var(--dim);font-size:14px;line-height:1.8;max-width:30ch}
+#closed .curse{color:#b3262a;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.04em;text-shadow:0 0 10px rgba(179,38,42,.55);animation:warn 3.2s ease-in-out infinite}
+@keyframes warn{0%,100%{opacity:.55}50%{opacity:1}}
+#closed .load{color:var(--acc);font-size:13px;min-height:1.6em}
+</style>
+<section class="screen" id="closed">
+<h1>서비스가 종료되었습니다</h1>
+<p>그동안 마중을 이용해 주셔서 감사합니다.<br>새로운 좌표는 더 이상 제공되지 않습니다.</p>
+<p class="load" id="load"></p>
+<button id="openBtn" type="button">그래도 열기</button>
+<p class="curse">끝까지 보지 않으면 저주에 걸립니다.</p>
+</section>
+
+<style>
+#compass{gap:10px;z-index:5}
+.cap{font-size:13px;color:var(--dim);letter-spacing:.08em;min-height:1.5em}
+.dial{width:min(66vw,290px);aspect-ratio:1;position:relative;border:1px solid var(--acc);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.03) 0,transparent 70%);animation:beat var(--beat) ease-out infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 var(--glow),inset 0 0 26px -6px var(--acc)}60%{box-shadow:0 0 0 26px transparent,inset 0 0 12px -8px var(--acc)}100%{box-shadow:0 0 0 0 transparent,inset 0 0 26px -6px var(--acc)}}
+.dial::before{content:"";position:absolute;inset:13%;border:1px solid var(--line);border-radius:50%}
+.dial::after{content:"";position:absolute;inset:30%;border:1px solid var(--line);border-radius:50%}
+/* 패철(풍수 나침반)의 글자 고리. 가까워질수록 빨리 돌고 글자가 한 자로 바뀐다 */
+.ring{position:absolute;inset:0;border-radius:50%}
+.ring span{position:absolute;left:50%;top:50%;width:0;height:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--dim);transition:color .4s}
+.ring span.x{color:var(--acc);font-weight:700;text-shadow:0 0 6px var(--acc)}
+#r1 span{font-size:12px}#r2 span{font-size:15px}
+.needle{position:absolute;left:50%;top:50%;width:2px;height:44%;background:linear-gradient(to top,transparent,var(--acc));transform-origin:50% 100%;translate:-50% -100%;filter:drop-shadow(0 0 6px var(--acc))}
+.needle::after{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--acc);translate:-50% 0}
+.hub{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ink);translate:-50% -50%}
+/* 다이얼 아래로 흘러내리는 젖은 두 줄 */
+.drag{position:absolute;top:100%;width:2px;height:calc(var(--near)*34vh);background:linear-gradient(to bottom,var(--acc),transparent);opacity:calc(var(--near)*.55);filter:blur(1px)}
+.drag.a{left:42%}.drag.b{left:57%}
+.dist{font-size:64px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1;margin-top:14px;color:var(--acc);text-shadow:0 0 calc(var(--near)*26px) var(--acc)}
+.dist small{font-size:22px;color:var(--dim);margin-left:4px;text-shadow:none}
+.dist.gl{transform:skewX(-9deg) translateX(-4px);letter-spacing:.06em}
+.note{font-size:14px;color:var(--ink);min-height:1.6em}
+.steps{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+</style>
+<section class="screen hide" id="compass" aria-live="polite">
+<div class="cap" id="cap">가장 가까운 빈자리</div>
+<div class="dial" id="dial" aria-hidden="true"><div class="ring" id="r1"></div><div class="ring" id="r2"></div><div class="needle" id="needle"></div><div class="hub"></div><div class="drag a"></div><div class="drag b"></div></div>
+<div class="dist" id="distBox"><span id="dist">120</span><small>m</small></div>
+<div class="note" id="note">좌표를 표시할 수 없습니다</div>
+<div class="steps" id="steps">오늘 이동 0걸음</div>
+</section>
+
+<style>
+#arrived{background:#000;gap:26px;z-index:7;transition:none}
+#arrived h2{font-family:var(--serif);font-weight:400;font-size:24px;margin:0;color:#e8dcdc;text-wrap:balance;transition:opacity 2.5s}
+#arrived p{margin:0;font-size:13px;color:#7d6a6a;font-variant-numeric:tabular-nums;transition:opacity 2s}
+.seal{width:54px;height:54px;border:2px solid #9a1c1c;color:#b32020;font-family:var(--serif);font-weight:700;font-size:30px;display:flex;align-items:center;justify-content:center;transform:rotate(-7deg);border-radius:4px;box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3px #9a1c1c;transition:opacity 3s}
+#arrived button{transition:opacity 2s;border-color:#3a2626;color:#a08c8c}
+</style>
+<section class="screen hide" id="arrived">
+<h2 id="fin" class="hide">목적지가 도착했습니다.</h2>
+<div class="seal hide" id="seal" aria-hidden="true">到</div>
+<p id="sum" class="hide"></p>
+<button id="againBtn" type="button" class="hide">다시 열기</button>
+</section>
+
+<style>
+/* 도착 직후 한순간 뜨는 얼굴. 고개를 뒤로 끝까지 젖혀 거꾸로 보인다 */
+#face{position:absolute;inset:0;z-index:8;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;overflow:hidden}
+#face svg{height:118%;width:auto;max-width:none;transform:rotate(180deg) scale(1)}
+#face img{height:100%;width:100%;object-fit:cover}
+#face.on img{animation:lunge2 .75s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes lunge2{0%{transform:scale(.9)}12%{transform:scale(1.02) translate(6px,-4px)}24%{transform:scale(1.07) translate(-7px,3px)}40%{transform:scale(1.12) translate(4px,5px)}100%{transform:scale(1.28)}}
+#face.on{opacity:1}
+#face.on svg{animation:lunge .75s cubic-bezier(.2,.9,.3,1) forwards}
+#face.soft{transition:opacity .6s}
+@keyframes lunge{0%{transform:rotate(180deg) scale(.82) translate(0,0)}12%{transform:rotate(178deg) scale(1.05) translate(6px,-4px)}24%{transform:rotate(181.5deg) scale(1.12) translate(-7px,3px)}40%{transform:rotate(179.4deg) scale(1.2) translate(4px,5px)}100%{transform:rotate(180deg) scale(1.42) translate(0,0)}}
+</style>
+<div id="face" aria-hidden="true"><img id="faceImg" alt="" hidden><svg viewBox="0 0 300 420">
+<defs>
+<radialGradient id="sk" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="#d8d3c6"/><stop offset=".55" stop-color="#9c978a"/><stop offset=".85" stop-color="#3d3a34"/><stop offset="1" stop-color="#000"/></radialGradient>
+<radialGradient id="ey" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#050303"/><stop offset="1" stop-color="#3a1512" stop-opacity=".0"/></radialGradient>
+<filter id="rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation=".7"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="soft2"><feGaussianBlur stdDeviation=".9"/></filter><filter id="blur6"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g filter="url(#rough)">
+<path d="M150 62c62 0 100 52 98 128-2 84-40 172-98 172S54 274 52 190C50 114 88 62 150 62z" fill="url(#sk)"/>
+<ellipse cx="105" cy="176" rx="34" ry="27" fill="url(#ey)"/><ellipse cx="195" cy="176" rx="34" ry="27" fill="url(#ey)"/>
+<ellipse cx="105" cy="176" rx="22" ry="17" fill="#000"/><ellipse cx="195" cy="176" rx="22" ry="17" fill="#000"/>
+<path d="M98 196c-3 40 2 70-4 104M110 198c2 30-1 52 3 78M190 198c-2 34 3 58-2 92M203 196c4 36-1 66 5 96" stroke="#0a0606" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+<path d="M138 232c4 8 20 8 24 0" stroke="#2a2622" stroke-width="5" fill="none"/>
+<path d="M100 280c12-14 88-14 100 0 6 40-6 110-50 112s-56-72-50-112z" fill="#000"/>
+<rect x="116" y="284" width="9" height="15" rx="2.5" fill="#a9a392" opacity="0.75"/><rect x="128" y="283" width="10" height="19" rx="2.5" fill="#a9a392" opacity="0.8"/><rect x="141" y="284" width="9" height="16" rx="2.5" fill="#a9a392" opacity="0.7"/><rect x="153" y="283" width="10" height="20" rx="2.5" fill="#a9a392" opacity="0.8"/><rect x="166" y="284" width="9" height="14" rx="2.5" fill="#a9a392" opacity="0.7"/><rect x="177" y="285" width="8" height="12" rx="2.5" fill="#a9a392" opacity="0.6"/><rect x="124" y="352" width="8" height="13" rx="2.5" fill="#a9a392" opacity="0.5"/><rect x="135" y="357" width="9" height="14" rx="2.5" fill="#a9a392" opacity="0.55"/><rect x="148" y="358" width="9" height="13" rx="2.5" fill="#a9a392" opacity="0.5"/><rect x="160" y="356" width="9" height="14" rx="2.5" fill="#a9a392" opacity="0.55"/><rect x="171" y="352" width="8" height="12" rx="2.5" fill="#a9a392" opacity="0.45"/><ellipse cx="82" cy="262" rx="20" ry="46" fill="#000" opacity=".45" filter="url(#blur6)"/><ellipse cx="218" cy="262" rx="20" ry="46" fill="#000" opacity=".45" filter="url(#blur6)"/><ellipse cx="105" cy="172" rx="44" ry="34" fill="#1a0806" opacity=".55" filter="url(#blur6)"/><ellipse cx="195" cy="172" rx="44" ry="34" fill="#1a0806" opacity=".55" filter="url(#blur6)"/></g>
+<circle cx="111" cy="181" r="3.2" fill="#f2efe6"/><circle cx="189" cy="181" r="3.2" fill="#f2efe6"/>
+<g stroke="#000" stroke-linecap="round" fill="none" filter="url(#soft2)"><path d="M50 120C45 60 33 -47 30 -70" stroke-width="8.5"/><path d="M62 122C47 62 48 -39 39 -70" stroke-width="3.6"/><path d="M66 121C83 61 94 -18 85 -70" stroke-width="4.9"/><path d="M76 113C95 53 108 -47 111 -70" stroke-width="7.0"/><path d="M83 103C82 43 67 -13 77 -70" stroke-width="6.3"/><path d="M90 108C94 48 107 -16 108 -70" stroke-width="5.5"/><path d="M99 97C82 37 75 -17 62 -70" stroke-width="3.3"/><path d="M107 91C109 31 108 -36 122 -70" stroke-width="4.2"/><path d="M114 86C121 26 113 -36 120 -70" stroke-width="4.9"/><path d="M123 90C102 30 86 -41 93 -70" stroke-width="6.7"/><path d="M128 80C112 20 110 -48 116 -70" stroke-width="8.4"/><path d="M141 78C164 18 147 -38 160 -70" stroke-width="7.7"/><path d="M145 78C151 18 163 -38 154 -70" stroke-width="5.7"/><path d="M151 69C175 9 169 -50 156 -70" stroke-width="4.0"/><path d="M163 75C152 15 137 -11 135 -70" stroke-width="4.2"/><path d="M166 74C149 14 155 -44 143 -70" stroke-width="5.9"/><path d="M175 90C156 30 157 -19 154 -70" stroke-width="8.9"/><path d="M184 86C180 26 163 -33 156 -70" stroke-width="8.3"/><path d="M194 94C170 34 161 -40 153 -70" stroke-width="4.4"/><path d="M202 95C179 35 194 -27 208 -70" stroke-width="5.4"/><path d="M210 105C226 45 234 -30 223 -70" stroke-width="4.3"/><path d="M218 112C240 52 234 -24 243 -70" stroke-width="6.9"/><path d="M225 112C234 52 240 -39 252 -70" stroke-width="8.7"/><path d="M229 119C253 59 259 -48 270 -70" stroke-width="3.8"/><path d="M242 123C219 63 207 -25 209 -70" stroke-width="7.5"/><path d="M250 121C224 61 239 -49 249 -70" stroke-width="3.7"/><path d="M56 190C34 120 21 40 27 -70" stroke-width="7"/><path d="M60 150C44 80 34 0 39 -70" stroke-width="9"/><path d="M244 190C266 120 279 40 273 -70" stroke-width="7"/><path d="M240 150C256 80 266 0 261 -70" stroke-width="9"/><path d="M50 230C24 160 8 80 16 -70" stroke-width="5"/><path d="M250 230C276 160 292 80 284 -70" stroke-width="5"/></g>
+</svg></div>
+
+<style>
+#info{background:rgba(4,7,9,.95);z-index:9}
+#info div{max-width:34ch;font-size:14px;line-height:1.9;color:var(--ink);text-align:left}
+#info div p{margin:0 0 12px}
+</style>
+<section class="screen hide" id="info">
+<div>
+<p>이 페이지는 소설 《목적지에 도착했습니다》의 연계 콘텐츠 시제품입니다. 작중의 앱 ‘마중’은 가상의 서비스입니다.</p>
+<p>‘그래도 열기’를 누르면 위치와 방향 센서 사용을 묻습니다. 허용하면 실제로 움직인 만큼 거리와 방향이 바뀝니다. 위치는 기기 안에서 계산에만 쓰고 저장하거나 어디에도 보내지 않습니다. 허용하지 않아도 끝까지 볼 수 있습니다.</p>
+<p>바늘이 가리키는 곳은 임의로 정한 지점이며 실제 장소와 관계가 없습니다. 그곳으로 찾아가지 마세요.</p>
+<p>걸으면서 화면을 보지 마세요. 주변이 안전한 곳에서 이용하세요.</p>
+<p>마지막에 무서운 얼굴이 갑자기 나타납니다. 화면이 깜박이는 연출도 있습니다. 기기에서 ‘동작 줄이기’를 켜면 깜박임과 노이즈가 꺼집니다.</p>
+<p>이 미리보기에서는 기기 방향 센서가 막혀 있어 센서와 위치가 막혀 있어 바늘이 스스로 움직입니다. 출판사 사이트에 올리면 길찾기 앱처럼 작동합니다.</p>
+</div>
+<button id="closeInfo" type="button">닫기</button>
+</section>
+
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var root=document.documentElement,stage=$('stage');
+var closed=$('closed'),compass=$('compass'),arrived=$('arrived'),info=$('info');
+var needle=$('needle'),distEl=$('dist'),distBox=$('distBox'),cap=$('cap'),note=$('note');
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var START=120,dist=START,running=false,t0=0,last=0,target=40,angle=40,heading=null,locked=false,timer=null,nextFx=0,lastBuzz=0;
+
+// 같은 폴더에 majung-face.jpg가 있으면 그 이미지를 얼굴로 쓴다
+(function(){var im=$('faceImg');im.onload=function(){im.hidden=false;var sv=$('face').querySelector('svg');if(sv)sv.style.display='none'};im.onerror=function(){im.remove()};im.src='majung-face.jpg'})();
+
+// 패철의 글자 고리: 바깥은 24방위, 안쪽은 팔괘
+var R1='壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥'.split(''),R2='☰☱☲☳☴☵☶☷'.split(''),a1=0,a2=0;
+function ring(id,chars,rad){var el=$(id),w=$('dial').clientWidth||280;el.innerHTML='';chars.forEach(function(c,i){var sp=document.createElement('span');sp.textContent=c;sp.style.transform='rotate('+(i*360/chars.length)+'deg) translateY('+(-w*rad)+'px)';el.appendChild(sp)})}
+function rings(){ring('r1',R1,.435);ring('r2',R2,.285)}
+rings();addEventListener('resize',function(){if(!running)rings()});
+
+// 노이즈
+var g=$('grain'),gx=g.getContext('2d'),gi=gx.createImageData(160,160);
+function grain(){var a=gi.data;for(var i=0;i<a.length;i+=4){var v=Math.random()*255|0;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}gx.putImageData(gi,0,0)}
+grain(); if(!calm)setInterval(grain,90);
+
+function paint(){
+  var near=Math.pow(1-dist/START,.8);                 // 0 → 1, 열자마자 변하기 시작한다
+  var hue=210+150*near;                     // 파랑 → 보라 → 빨강
+  root.style.setProperty('--near',near.toFixed(3));
+  root.style.setProperty('--acc','hsl('+hue.toFixed(0)+' '+(62+near*26).toFixed(0)+'% '+(62-near*12).toFixed(0)+'%)');
+  root.style.setProperty('--glow','hsl('+hue.toFixed(0)+' 90% 42% / '+(near*.55).toFixed(2)+')');
+  root.style.setProperty('--beat',(2.4-near*1.95).toFixed(2)+'s');
+}
+function show(el){[closed,compass,arrived].forEach(function(s){s.classList.toggle('hide',s!==el)})}
+function open(){
+  if(running)return; clearTimeout(timer);
+  tgt=null;geo=false;steps=0;lastStep=0;$('steps').textContent='오늘 이동 0걸음';dist=START;locked=false;angle=40;target=30+Math.random()*300;paint();rings();a1=a2=0;if(cur)place();
+  cap.textContent='가장 가까운 빈자리';note.textContent='좌표를 표시할 수 없습니다';
+  ['fin','seal','sum','againBtn'].forEach(function(i){$(i).classList.add('hide')});
+  show(compass);running=true;t0=last=performance.now();nextFx=t0+1200;requestAnimationFrame(tick);
+}
+function fx(now){
+  var near=Math.pow(1-dist/START,.8); if(calm)return;
+  if(now<nextFx)return;
+  nextFx=now+ (1500-near*1150)*(0.5+Math.random());
+  var r=Math.random();
+  if(r<.45){stage.classList.add('flick');setTimeout(function(){stage.classList.remove('flick')},60+Math.random()*90)}
+  else if(r<.8){distBox.classList.add('gl');setTimeout(function(){distBox.classList.remove('gl')},110)}
+  else{stage.classList.add('jolt');setTimeout(function(){stage.classList.remove('jolt')},70)}
+}
+function tick(now){
+  if(!running)return;
+  var dt=Math.min(0.1,(now-last)/1000);last=now;
+  var speed=dist>4?1.4:.8;                                // 사람이 걸어오는 속도
+  var walking=lastStep&&now-lastStep<1400; if(walking)speed*=.6;               // 걸으면 느려질 뿐 멈추지 않는다          // 멈춰 있어도 줄어든다
+  if(geo&&cur&&tgt&&!locked){                             // 그쪽에서도 다가오고, 내가 움직인 만큼도 변한다
+    var v=vec(),len=Math.sqrt(v.n*v.n+v.e*v.e),st=Math.min(len,1.4*dt);
+    if(len>0){tgt.lat-=v.n/len*st/M;tgt.lon-=v.e/len*st/v.k}
+    v=vec();dist=Math.sqrt(v.n*v.n+v.e*v.e);brg=Math.atan2(v.e,v.n)*180/Math.PI;
+  }else{dist=Math.max(0,dist-speed*dt)}
+  if(!distBox.classList.contains('gl'))distEl.textContent=Math.ceil(dist);
+  paint();fx(now);
+  if(dist<=60&&dist>15){cap.textContent='빈자리가 가까워지고 있습니다';note.textContent=walking?'걸으셔도 줄어듭니다':'걷지 않으셔도 됩니다'}
+  if(geo&&dist>15&&dist>START+20){note.textContent='멀어지셔도 따라갑니다'}
+  else if(dist>60&&walking){note.textContent='걸음이 감지되었습니다'}
+  if(dist<=15&&!locked){locked=true;cap.textContent='거의 다 왔습니다';note.textContent='돌아보지 않으셔도 됩니다'}
+  if(dist<=40&&now-lastBuzz>Math.max(450,dist*45)){lastBuzz=now;try{navigator.vibrate&&navigator.vibrate(dist<8?[40,60,40]:30)}catch(e){}}
+  var goal,near=Math.pow(1-dist/START,.8),shake=calm?0:(Math.random()-.5)*near*9;
+  if(locked){goal=180+shake*.5}                          // 화면 아래쪽 = 사용자의 등 뒤
+  else{
+    if(Math.random()<0.004)target+=(Math.random()-0.5)*60;
+    goal=(geo&&tgt?brg:target)-(heading||0)+(geo&&tgt?0:Math.sin(now/900)*6)+Math.sin(now/230)*2+shake;
+  }
+  var d=((goal-angle+540)%360)-180;
+  angle+=d*Math.min(1,dt*(locked?1.2:3));
+  needle.style.transform='rotate('+angle+'deg)';
+  if(!calm){a1+=dt*(3+near*46);a2-=dt*(5+near*80)}
+  $('r1').style.transform='rotate('+a1+'deg)';$('r2').style.transform='rotate('+a2+'deg)';
+  if(Math.random()<.003+near*.02){var pool=document.querySelectorAll('.ring span:not(.x)');if(pool.length){var sp=pool[Math.random()*pool.length|0];sp.textContent='負';sp.classList.add('x')}}
+  if(dist<=0){finish(now);return}
+  requestAnimationFrame(tick);
+}
+function finish(now){
+  running=false;show(arrived);                           // 붉은 화면이 한순간에 꺼진다
+  try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}
+  var s=Math.round((now-t0)/1000),m=Math.floor(s/60),face=$('face');
+  $('sum').textContent='사용 시간 '+(m?m+'분 ':'')+(s%60)+'초 · 이동 '+steps+'걸음';
+  face.classList.toggle('soft',calm);
+  setTimeout(function(){face.classList.add('on');try{navigator.vibrate&&navigator.vibrate([220,40,160])}catch(e){}},900);
+  setTimeout(function(){face.classList.remove('on')},calm?2300:1680);
+  setTimeout(function(){$('fin').classList.remove('hide')},3000);
+  setTimeout(function(){$('seal').classList.remove('hide')},4300);
+  setTimeout(function(){$('sum').classList.remove('hide')},5300);
+  setTimeout(function(){$('againBtn').classList.remove('hide')},6900);
+}
+// 위치: 허용하면 길찾기처럼 실제 이동이 거리와 방향에 반영된다. 좌표는 기기 안에서만 계산한다
+var cur=null,tgt=null,geo=false,brg=0,M=111320;
+function place(){if(!cur)return;var r=target*Math.PI/180;tgt={lat:cur.lat+dist*Math.cos(r)/M,lon:cur.lon+dist*Math.sin(r)/(M*Math.cos(cur.lat*Math.PI/180))};geo=true;note.textContent='위치를 확인했습니다'}
+function vec(){var k=M*Math.cos(cur.lat*Math.PI/180);return{n:(tgt.lat-cur.lat)*M,e:(tgt.lon-cur.lon)*k,k:k}}
+function onPos(p){if(p.coords.accuracy>60)return;                 // 부정확한 측위는 버린다
+  var n={lat:p.coords.latitude,lon:p.coords.longitude};cur=cur?{lat:cur.lat+(n.lat-cur.lat)*.35,lon:cur.lon+(n.lon-cur.lon)*.35}:n;if(running&&!tgt&&!locked&&dist>25)place()}
+// 걸음 감지: 가속도 크기의 출렁임을 센다. 위치 정보는 쓰지 않는다
+var steps=0,lastStep=0,avg=9.8,up=false;
+function onMot(e){var g=e.accelerationIncludingGravity;if(!g||g.x==null)return;
+  var m=Math.sqrt(g.x*g.x+g.y*g.y+g.z*g.z),t=performance.now();avg+= (m-avg)*.05;var d=m-avg;
+  if(!up&&d>1.3&&t-lastStep>280){up=true;lastStep=t;if(running){steps++;$('steps').textContent='오늘 이동 '+steps+'걸음'}}
+  if(d<.3)up=false}
+function onOri(e){var h=(typeof e.webkitCompassHeading==='number')?e.webkitCompassHeading:(e.alpha!=null?360-e.alpha:null);if(h!=null)heading=h}
+var watching=false;
+function askSensor(){
+  try{if(!watching&&navigator.geolocation){watching=true;navigator.geolocation.watchPosition(onPos,function(){},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})}}catch(e){}
+  try{
+    if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+      DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')addEventListener('deviceorientation',onOri)}).catch(function(){});
+      if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')DeviceMotionEvent.requestPermission().then(function(r){if(r==='granted')addEventListener('devicemotion',onMot)}).catch(function(){});
+    }else{addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri);addEventListener('devicemotion',onMot)}
+  }catch(e){}
+}
+// 화면을 떠나 있어도 거리는 줄어든다
+var away=0;
+document.addEventListener('visibilitychange',function(){
+  if(!running)return;
+  if(document.hidden){away=Date.now()}
+  else if(away){var gone=(Date.now()-away)/1000;away=0;dist=Math.max(1.5,dist-gone*1.4);last=performance.now();note.textContent='자리를 비우셔도 거리는 줄어듭니다'}
+});
+$('openBtn').addEventListener('click',function(){askSensor();open()});
+$('againBtn').addEventListener('click',function(){dist=START;paint();show(closed);$('load').textContent='';timer=setTimeout(auto,1200)});
+$('infoBtn').addEventListener('click',function(){info.classList.remove('hide')});
+$('closeInfo').addEventListener('click',function(){info.classList.add('hide')});
+function auto(){$('load').textContent='좌표를 불러오는 중입니다';timer=setTimeout(open,900)}
+paint();timer=setTimeout(auto,1300);
+})();
+</script>
+</body>
+</html>
