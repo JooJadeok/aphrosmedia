@@ -566,7 +566,7 @@
     "publisher": "Bantam (Penguin Random House)",
     "year": "2025",
     "url": "https://www.penguinrandomhouse.com/books/763602/a-twist-of-fate-by-se-ah-jang/",
-    "cover": "https://images2.penguinrandomhouse.com/cover/9780593875148"
+    "cover": "img/editions/runaway-en.jpg"
    },
    {
     "lang": "독일어",
@@ -575,7 +575,7 @@
     "publisher": "FISCHER",
     "year": "2026",
     "url": "https://www.fischerverlage.de/buch/se-ah-jang-die-fremde-neben-dir-9783758700484",
-    "cover": "https://cdn.holtzbrinck-buchverlage.de/fischer/public/sbN26e6XHL1RVczqiLjcB0VNxOAYUozwAkVEYPCItx6/U1_978-3-7587-0048-4.png?width=400&fit=crop&quality=85&format=jpg"
+    "cover": "img/editions/runaway-de.jpg"
    },
    {
     "lang": "프랑스어",
@@ -602,7 +602,7 @@
     "publisher": "Иностранка (Азбука)",
     "year": "",
     "url": "https://azbooka.ru/books/nynchi-igra-na-vyzhivanie",
-    "cover": "https://cdn.azbooka.ru/cv/w1100/565d1e87-aaee-4cd7-8009-f4def8f88667.jpg"
+    "cover": "img/editions/runaway-ru.jpg"
    },
    {
     "lang": "아랍어",
@@ -611,7 +611,7 @@
     "publisher": "Arab Scientific Publishers",
     "year": "2026",
     "url": "https://www.aspbooks.com/books/bookpage.aspx?id=446630-453722",
-    "cover": "https://www.neelwafurat.com/images/lb/abookstore/covers/normal/446/446630.jpg"
+    "cover": "img/editions/runaway-ar.jpg"
    }
   ],
   "slug": "runaway"
